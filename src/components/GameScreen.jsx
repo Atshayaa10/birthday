@@ -72,41 +72,41 @@ const getLevelBlocks = (level, screenWidth, gy) => {
   
   if (level === 1) {
     return [
-      { id: 1, x: cx - 190, y: gy - 160, hit: false },
-      { id: 2, x: cx - 150, y: gy - 160, hit: false },
-      { id: 3, x: cx - 110, y: gy - 160, hit: false },
+      { id: 1, x: cx - 190, y: gy - 130, hit: false },
+      { id: 2, x: cx - 150, y: gy - 130, hit: false },
+      { id: 3, x: cx - 110, y: gy - 130, hit: false },
       // Wider gap for easy jumping
-      { id: 4, x: cx + 70, y: gy - 160, hit: false },
-      { id: 5, x: cx + 110, y: gy - 160, hit: false },
-      { id: 6, x: cx + 150, y: gy - 160, hit: false },
-      // Much higher middle block for tall character clearance
-      { id: 7, x: cx - 20, y: gy - 300, hit: false }, 
+      { id: 4, x: cx + 70, y: gy - 130, hit: false },
+      { id: 5, x: cx + 110, y: gy - 130, hit: false },
+      { id: 6, x: cx + 150, y: gy - 130, hit: false },
+      // Higher middle block
+      { id: 7, x: cx - 20, y: gy - 200, hit: false }, 
     ];
   } else if (level === 2) {
     return [
       // Solid platform left
-      { id: 8, x: cx - 200, y: gy - 180, hit: false },
-      { id: 9, x: cx - 160, y: gy - 180, hit: false },
-      { id: 10, x: cx - 120, y: gy - 180, hit: false },
+      { id: 8, x: cx - 200, y: gy - 140, hit: false },
+      { id: 9, x: cx - 160, y: gy - 140, hit: false },
+      { id: 10, x: cx - 120, y: gy - 140, hit: false },
       // Solid platform right
-      { id: 11, x: cx + 40, y: gy - 180, hit: false },
-      { id: 12, x: cx + 80, y: gy - 180, hit: false },
-      { id: 13, x: cx + 120, y: gy - 180, hit: false },
+      { id: 11, x: cx + 40, y: gy - 140, hit: false },
+      { id: 12, x: cx + 80, y: gy - 140, hit: false },
+      { id: 13, x: cx + 120, y: gy - 140, hit: false },
       // High isolated middle block
-      { id: 14, x: cx - 20, y: gy - 300, hit: false },
+      { id: 14, x: cx - 20, y: gy - 210, hit: false },
     ];
   } else {
     return [
       // Solid platform left (slightly higher)
-      { id: 15, x: cx - 220, y: gy - 200, hit: false },
-      { id: 16, x: cx - 180, y: gy - 200, hit: false },
-      { id: 17, x: cx - 140, y: gy - 200, hit: false },
+      { id: 15, x: cx - 220, y: gy - 150, hit: false },
+      { id: 16, x: cx - 180, y: gy - 150, hit: false },
+      { id: 17, x: cx - 140, y: gy - 150, hit: false },
       // Solid platform right
-      { id: 18, x: cx + 60, y: gy - 200, hit: false },
-      { id: 19, x: cx + 100, y: gy - 200, hit: false },
-      { id: 20, x: cx + 140, y: gy - 200, hit: false },
+      { id: 18, x: cx + 60, y: gy - 150, hit: false },
+      { id: 19, x: cx + 100, y: gy - 150, hit: false },
+      { id: 20, x: cx + 140, y: gy - 150, hit: false },
       // Highest middle block
-      { id: 21, x: cx - 20, y: gy - 320, hit: false },
+      { id: 21, x: cx - 20, y: gy - 220, hit: false },
     ];
   }
 };
@@ -500,7 +500,7 @@ const GameScreen = ({ onGameComplete }) => {
       </div>
 
       <div className="game-world">
-        <div className="ground" style={{ top: '80vh' }} />
+        <div className="ground" style={{ top: '80%' }} />
         
         {blocks.map(b => (
           <div 

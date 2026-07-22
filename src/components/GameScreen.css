@@ -1,7 +1,7 @@
 .game-screen {
   position: relative;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   font-family: 'Press Start 2P', monospace, sans-serif;
   user-select: none;
