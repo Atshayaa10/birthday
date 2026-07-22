@@ -4,9 +4,9 @@ import { Heart, ChevronLeft, ChevronRight, ArrowUp } from 'lucide-react';
 import { useAudio } from './useAudio';
 import './GameScreen.css';
 
-const GRAVITY = 0.5;
-const JUMP_FORCE = -14.5;
-const MOVE_SPEED = 5;
+const GRAVITY = 0.45;
+const JUMP_FORCE = -16.0;
+const MOVE_SPEED = 7;
 const PLAYER_WIDTH = 50; 
 const PLAYER_HEIGHT = 80; 
 const BLOCK_SIZE = 40;
