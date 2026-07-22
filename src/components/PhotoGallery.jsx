@@ -170,11 +170,17 @@ const ScratchCard = ({ quote, index, isScratching, setIsScratching }) => {
 const PhotoGallery = () => {
   const { stopMusic, initScratch, setScratching } = useAudio();
   const audioRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     audioRef.current = new Audio('/song.mp3');
     audioRef.current.loop = true;
-    audioRef.current.play().catch(e => console.log("Audio play failed:", e));
+    audioRef.current.play()
+      .then(() => setIsPlaying(true))
+      .catch(e => {
+        console.log("Audio play failed:", e);
+        setIsPlaying(false);
+      });
 
     initScratch();
     
@@ -226,6 +232,34 @@ const PhotoGallery = () => {
         >
           Scratch the cards below to reveal some beautiful memories!
         </motion.p>
+        <motion.button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          onClick={() => {
+            if (audioRef.current) {
+              if (isPlaying) {
+                audioRef.current.pause();
+                setIsPlaying(false);
+              } else {
+                audioRef.current.play();
+                setIsPlaying(true);
+              }
+            }
+          }}
+          style={{ 
+            background: 'transparent', 
+            border: '1px solid #ff9ff3', 
+            color: '#ff9ff3', 
+            padding: '10px 20px', 
+            borderRadius: '20px', 
+            cursor: 'pointer', 
+            marginTop: '20px',
+            fontFamily: '"Inter", sans-serif'
+          }}
+        >
+          {isPlaying ? '🎵 Pause Music' : '🎵 Play Music'}
+        </motion.button>
       </header>
 
       <div className="gallery-grid">
