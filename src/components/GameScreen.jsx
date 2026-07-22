@@ -84,23 +84,29 @@ const getLevelBlocks = (level, screenWidth, gy) => {
     ];
   } else if (level === 2) {
     return [
-      { id: 8, x: cx - 200, y: gy - 220, hit: false },
-      { id: 9, x: cx - 140, y: gy - 160, hit: false },
-      { id: 10, x: cx - 80, y: gy - 220, hit: false },
-      { id: 11, x: cx + 40, y: gy - 220, hit: false },
-      { id: 12, x: cx + 100, y: gy - 160, hit: false },
-      { id: 13, x: cx + 160, y: gy - 220, hit: false },
-      { id: 14, x: cx - 20, y: gy - 280, hit: false },
+      // Solid platform left
+      { id: 8, x: cx - 200, y: gy - 180, hit: false },
+      { id: 9, x: cx - 160, y: gy - 180, hit: false },
+      { id: 10, x: cx - 120, y: gy - 180, hit: false },
+      // Solid platform right
+      { id: 11, x: cx + 40, y: gy - 180, hit: false },
+      { id: 12, x: cx + 80, y: gy - 180, hit: false },
+      { id: 13, x: cx + 120, y: gy - 180, hit: false },
+      // High isolated middle block
+      { id: 14, x: cx - 20, y: gy - 300, hit: false },
     ];
   } else {
     return [
-      { id: 15, x: cx - 240, y: gy - 180, hit: false },
-      { id: 16, x: cx - 180, y: gy - 240, hit: false },
-      { id: 17, x: cx - 120, y: gy - 180, hit: false },
-      { id: 18, x: cx + 80, y: gy - 180, hit: false },
-      { id: 19, x: cx + 140, y: gy - 240, hit: false },
-      { id: 20, x: cx + 200, y: gy - 180, hit: false },
-      { id: 21, x: cx - 20, y: gy - 280, hit: false },
+      // Solid platform left (slightly higher)
+      { id: 15, x: cx - 220, y: gy - 200, hit: false },
+      { id: 16, x: cx - 180, y: gy - 200, hit: false },
+      { id: 17, x: cx - 140, y: gy - 200, hit: false },
+      // Solid platform right
+      { id: 18, x: cx + 60, y: gy - 200, hit: false },
+      { id: 19, x: cx + 100, y: gy - 200, hit: false },
+      { id: 20, x: cx + 140, y: gy - 200, hit: false },
+      // Highest middle block
+      { id: 21, x: cx - 20, y: gy - 320, hit: false },
     ];
   }
 };
@@ -368,7 +374,8 @@ const GameScreen = ({ onGameComplete }) => {
                 ny < b.y + BLOCK_SIZE && 
                 ny + PLAYER_HEIGHT > b.y) {
               
-              if (s.y >= b.y + BLOCK_SIZE && s.vy < 0) {
+              // Give 15px of leniency so they don't snag on corners while jumping
+              if (s.y >= b.y + BLOCK_SIZE - 15 && s.vy < 0) {
                 ny = b.y + BLOCK_SIZE;
                 s.vy = 0;
                 
