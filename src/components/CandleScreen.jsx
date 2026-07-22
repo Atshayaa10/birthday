@@ -12,6 +12,8 @@ const CandleScreen = ({ onBlowOut }) => {
   const analyserRef = useRef(null);
   const microphoneRef = useRef(null);
   const requestRef = useRef(null);
+  const blowDurationRef = useRef(0);
+  const startTimeRef = useRef(0);
 
   const startMic = async () => {
     try {
@@ -34,6 +36,7 @@ const CandleScreen = ({ onBlowOut }) => {
       microphoneRef.current = audioContextRef.current.createMediaStreamSource(stream);
       microphoneRef.current.connect(analyserRef.current);
 
+      startTimeRef.current = Date.now();
       detectBlow();
     } catch (err) {
       console.error('Microphone access denied:', err);
@@ -49,18 +52,27 @@ const CandleScreen = ({ onBlowOut }) => {
     analyserRef.current.getByteFrequencyData(dataArray);
 
     let sum = 0;
-    // Check a slightly wider range of low frequencies for wind noise
     for (let i = 0; i < 30; i++) {
       sum += dataArray[i];
     }
     const average = sum / 30;
 
-    // Lower threshold slightly for less sensitive phone microphones
-    if (average > 120) {
-      handleBlowOut();
-    } else {
-      requestRef.current = requestAnimationFrame(detectBlow);
+    // Ignore the first 500ms to avoid the "click" sound of pressing the button
+    if (Date.now() - startTimeRef.current > 500) {
+      // Require the sound to be loud enough (130) and sustained for at least 15 frames (~250ms)
+      if (average > 130) {
+        blowDurationRef.current += 1;
+        if (blowDurationRef.current > 15) {
+          handleBlowOut();
+          return; // Stop the loop
+        }
+      } else {
+        // Reset the counter if the sound drops (was just a quick spike/pop)
+        blowDurationRef.current = 0;
+      }
     }
+
+    requestRef.current = requestAnimationFrame(detectBlow);
   };
 
   const handleBlowOut = () => {
