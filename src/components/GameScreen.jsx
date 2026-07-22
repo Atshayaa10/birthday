@@ -448,6 +448,12 @@ const GameScreen = ({ onGameComplete }) => {
   return (
     <div className={`game-screen theme-${getLevelTheme(level)}`} ref={containerRef}>
       
+      {/* Portrait mode warning overlay */}
+      <div className="portrait-overlay">
+        <h2>Rotate Device</h2>
+        <p>Landscape mode required.</p>
+      </div>
+
       <div className="game-hud">
         <div className="hearts-counter">
           <Heart fill="#e52521" color="#e52521" size={24} />
@@ -519,12 +525,16 @@ const GameScreen = ({ onGameComplete }) => {
             onPointerUp={(e) => { e.preventDefault(); handleBtnUp('left'); }}
             onPointerLeave={(e) => { e.preventDefault(); handleBtnUp('left'); }}
             onPointerCancel={(e) => { e.preventDefault(); handleBtnUp('left'); }}
+            onTouchStart={(e) => { e.preventDefault(); handleBtnDown('left'); }}
+            onTouchEnd={(e) => { e.preventDefault(); handleBtnUp('left'); }}
           ><ChevronLeft /></button>
           <button 
             onPointerDown={(e) => { e.preventDefault(); handleBtnDown('right'); }}
             onPointerUp={(e) => { e.preventDefault(); handleBtnUp('right'); }}
             onPointerLeave={(e) => { e.preventDefault(); handleBtnUp('right'); }}
             onPointerCancel={(e) => { e.preventDefault(); handleBtnUp('right'); }}
+            onTouchStart={(e) => { e.preventDefault(); handleBtnDown('right'); }}
+            onTouchEnd={(e) => { e.preventDefault(); handleBtnUp('right'); }}
           ><ChevronRight /></button>
         </div>
         <div className="action-pad">
@@ -534,6 +544,8 @@ const GameScreen = ({ onGameComplete }) => {
             onPointerUp={(e) => { e.preventDefault(); handleBtnUp('up'); }}
             onPointerLeave={(e) => { e.preventDefault(); handleBtnUp('up'); }}
             onPointerCancel={(e) => { e.preventDefault(); handleBtnUp('up'); }}
+            onTouchStart={(e) => { e.preventDefault(); handleBtnDown('up'); }}
+            onTouchEnd={(e) => { e.preventDefault(); handleBtnUp('up'); }}
           ><ArrowUp /></button>
         </div>
       </div>
