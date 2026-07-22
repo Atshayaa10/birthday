@@ -255,16 +255,44 @@ const GameScreen = ({ onGameComplete }) => {
   }, []);
 
   useEffect(() => {
-    const screenWidth = window.innerWidth;
-    const gy = getGroundY();
-    setBlocks(getLevelBlocks(level, screenWidth, gy));
+    const handleResize = () => {
+      const newWidth = window.innerWidth;
+      const newGy = getGroundY();
+      const freshBlocks = getLevelBlocks(level, newWidth, newGy);
+      
+      setBlocks(prevBlocks => {
+        if (!prevBlocks || prevBlocks.length === 0) return freshBlocks;
+        return prevBlocks.map((b, i) => ({
+          ...b,
+          x: freshBlocks[i] ? freshBlocks[i].x : b.x,
+          y: freshBlocks[i] ? freshBlocks[i].y : b.y
+        }));
+      });
+      
+      // Ensure player doesn't fall through the new floor or float
+      if (state.current.y >= newGy - PLAYER_HEIGHT) {
+        state.current.y = newGy - PLAYER_HEIGHT;
+      }
+    };
+
+    // Initial setup
+    handleResize();
     
-    // Explicitly set position on level load to avoid starting at 0,0
+    // Explicitly reset on level change
+    const gy = getGroundY();
     state.current.x = 50;
     state.current.y = gy - PLAYER_HEIGHT;
     state.current.vx = 0;
     state.current.vy = 0;
     state.current.isJumping = false;
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
+    
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
+    };
   }, [level]);
 
   useEffect(() => {
