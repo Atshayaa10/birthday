@@ -4,8 +4,8 @@ import { Heart, ChevronLeft, ChevronRight, ArrowUp } from 'lucide-react';
 import { useAudio } from './useAudio';
 import './GameScreen.css';
 
-const GRAVITY = 0.45;
-const JUMP_FORCE = -16.0;
+const GRAVITY = 0.4;
+const JUMP_FORCE = -20.0;
 const MOVE_SPEED = 7;
 const PLAYER_WIDTH = 50; 
 const PLAYER_HEIGHT = 80; 
@@ -362,44 +362,49 @@ const GameScreen = ({ onGameComplete }) => {
         s.isJumping = false;
       }
 
+      // --- Separate X and Y axis collision detection (Mario-style) ---
       setBlocks(prevBlocks => {
         let blocksChanged = false;
         let newBlocks = [...prevBlocks];
 
         for (let i = 0; i < newBlocks.length; i++) {
           const b = newBlocks[i];
+          if (!b || typeof b.x !== 'number') continue;
+
+          // Check X-axis collision (horizontal, using new nx but old s.y)
+          const overlapX = nx < b.x + BLOCK_SIZE && nx + PLAYER_WIDTH > b.x;
+          const overlapY_current = s.y < b.y + BLOCK_SIZE && s.y + PLAYER_HEIGHT > b.y;
           
-          // Safety check for block properties
-          if (b && typeof b.x === 'number' && typeof b.y === 'number') {
-            if (nx < b.x + BLOCK_SIZE && 
-                nx + PLAYER_WIDTH > b.x && 
-                ny < b.y + BLOCK_SIZE && 
-                ny + PLAYER_HEIGHT > b.y) {
-              
-              // Give 15px of leniency so they don't snag on corners while jumping
-              if (s.y >= b.y + BLOCK_SIZE - 15 && s.vy < 0) {
-                ny = b.y + BLOCK_SIZE;
-                s.vy = 0;
-                
-                if (!b.hit) {
-                  b.hit = true;
-                  blocksChanged = true;
-                  handleBlockHit(b.x, b.y);
-                }
+          if (overlapX && overlapY_current) {
+            // Player was already overlapping vertically - horizontal push-back
+            nx = s.x;
+          }
+          
+          // Check Y-axis collision (vertical, using resolved nx and new ny)
+          const overlapX_resolved = nx < b.x + BLOCK_SIZE && nx + PLAYER_WIDTH > b.x;
+          const overlapY_new = ny < b.y + BLOCK_SIZE && ny + PLAYER_HEIGHT > b.y;
+          
+          if (overlapX_resolved && overlapY_new) {
+            if (s.vy < 0) {
+              // Moving UP - hit the block from below! This is always a block break.
+              ny = b.y + BLOCK_SIZE;
+              s.vy = 0;
+              if (!b.hit) {
+                b.hit = true;
+                blocksChanged = true;
+                handleBlockHit(b.x, b.y);
               }
-              else if (s.y + PLAYER_HEIGHT <= b.y && s.vy > 0) {
-                ny = b.y - PLAYER_HEIGHT;
-                s.vy = 0;
-                s.isJumping = false;
-              }
-              else {
-                nx = s.x;
-              }
+            } else if (s.vy >= 0) {
+              // Moving DOWN or stationary - land on top of block
+              ny = b.y - PLAYER_HEIGHT;
+              s.vy = 0;
+              s.isJumping = false;
             }
           }
         }
         return blocksChanged ? newBlocks : prevBlocks;
       });
+
 
       s.x = nx;
       s.y = ny;
