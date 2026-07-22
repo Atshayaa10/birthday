@@ -261,36 +261,38 @@ const GameScreen = ({ onGameComplete }) => {
   }, []);
 
   useEffect(() => {
-    const handleResize = () => {
-      const newWidth = window.innerWidth;
-      const newGy = getGroundY();
-      const freshBlocks = getLevelBlocks(level, newWidth, newGy);
-      
-      setBlocks(prevBlocks => {
-        if (!prevBlocks || prevBlocks.length === 0) return freshBlocks;
-        return prevBlocks.map((b, i) => ({
-          ...b,
-          x: freshBlocks[i] ? freshBlocks[i].x : b.x,
-          y: freshBlocks[i] ? freshBlocks[i].y : b.y
-        }));
-      });
-      
-      // Ensure player doesn't fall through the new floor or float
-      if (state.current.y >= newGy - PLAYER_HEIGHT) {
-        state.current.y = newGy - PLAYER_HEIGHT;
-      }
-    };
-
-    // Initial setup
-    handleResize();
-    
-    // Explicitly reset on level change
+    // On level change: always reset with brand-new, unbroken blocks
     const gy = getGroundY();
+    const freshBlocks = getLevelBlocks(level, window.innerWidth, gy);
+    setBlocks(freshBlocks);
+
+    // Reset player position
     state.current.x = 50;
     state.current.y = gy - PLAYER_HEIGHT;
     state.current.vx = 0;
     state.current.vy = 0;
     state.current.isJumping = false;
+
+    // Handle screen rotation/resize: update block POSITIONS only, preserve hit state
+    const handleResize = () => {
+      const newWidth = window.innerWidth;
+      const newGy = getGroundY();
+      const positionRef = getLevelBlocks(level, newWidth, newGy);
+      
+      setBlocks(prevBlocks => {
+        if (!prevBlocks || prevBlocks.length === 0) return positionRef;
+        return prevBlocks.map((b, i) => ({
+          ...b, // preserves hit state of current level
+          x: positionRef[i] ? positionRef[i].x : b.x,
+          y: positionRef[i] ? positionRef[i].y : b.y
+        }));
+      });
+
+      // Snap player to new ground if they were on it
+      if (state.current.y >= newGy - PLAYER_HEIGHT) {
+        state.current.y = newGy - PLAYER_HEIGHT;
+      }
+    };
 
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleResize);
