@@ -15,7 +15,13 @@ const CandleScreen = ({ onBlowOut }) => {
 
   const startMic = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        }
+      });
       setMicPermission('granted');
       setMicActive(true);
 
@@ -43,12 +49,14 @@ const CandleScreen = ({ onBlowOut }) => {
     analyserRef.current.getByteFrequencyData(dataArray);
 
     let sum = 0;
-    for (let i = 0; i < 20; i++) {
+    // Check a slightly wider range of low frequencies for wind noise
+    for (let i = 0; i < 30; i++) {
       sum += dataArray[i];
     }
-    const average = sum / 20;
+    const average = sum / 30;
 
-    if (average > 150) {
+    // Lower threshold slightly for less sensitive phone microphones
+    if (average > 120) {
       handleBlowOut();
     } else {
       requestRef.current = requestAnimationFrame(detectBlow);
