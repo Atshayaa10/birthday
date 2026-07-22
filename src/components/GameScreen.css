@@ -1,0 +1,172 @@
+.game-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Press Start 2P', monospace, sans-serif;
+  user-select: none;
+}
+
+/* Themes */
+.theme-overworld {
+  background-color: #5c94fc;
+}
+.theme-overworld .ground {
+  background-color: #c84c0c;
+  border-top: 4px solid #000;
+}
+.theme-overworld .question-block {
+  background-color: #f8b800;
+  color: #c84c0c;
+  border: 4px solid #000;
+}
+
+.theme-underground {
+  background-color: #000000;
+}
+.theme-underground .ground {
+  background-color: #004058;
+  border-top: 4px solid #00a800;
+}
+.theme-underground .question-block {
+  background-color: #00a800;
+  color: #fff;
+  border: 4px solid #004058;
+}
+
+.theme-castle {
+  background-color: #000000;
+}
+.theme-castle .ground {
+  background-color: #888888;
+  border-top: 4px solid #444;
+}
+.theme-castle .question-block {
+  background-color: #888888;
+  color: #fff;
+  border: 4px solid #000;
+}
+
+/* UI overlay */
+.game-hud {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 10;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  font-size: 1.2rem;
+}
+
+.hearts-counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Game World Elements */
+.game-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ground {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%; 
+}
+
+.question-block {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: inset -4px -4px 0px rgba(0,0,0,0.3);
+}
+
+.question-block.hit {
+  background-color: #c84c0c !important; 
+  color: transparent !important;
+  border-color: #000 !important;
+  box-shadow: none;
+}
+
+.spawned-heart {
+  position: absolute;
+  z-index: 5;
+}
+
+/* Player Sprite */
+.player-sprite {
+  position: absolute;
+  z-index: 10;
+  will-change: left, top, transform;
+  
+  /* Highly robust sprite configuration for arbitrary AI images */
+  background-repeat: no-repeat;
+}
+
+/* Level Transition */
+.level-transition-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.level-transition-overlay h1 {
+  font-size: 2rem;
+  text-shadow: 2px 2px 0 #888;
+}
+
+/* Mobile Controls - Now visible everywhere per user request */
+.mobile-controls.visible-always {
+  display: flex;
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 15;
+}
+
+.d-pad, .action-pad {
+  display: flex;
+  gap: 15px;
+}
+
+.mobile-controls button {
+  width: 60px;
+  height: 60px;
+  background: rgba(255,255,255,0.4);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.mobile-controls button:active {
+  background: rgba(255,255,255,0.8);
+  transform: scale(0.95);
+}
