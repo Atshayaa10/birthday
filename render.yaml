@@ -2,6 +2,13 @@ services:
   - type: web
     name: birthday-app
     env: static
-    buildCommand: npm install && npm run build || echo "Build failed"
+    buildCommand: |
+      npm install
+      if npm run build; then
+        echo "Build successful"
+      else
+        echo "Build failed"
+        exit 1
+      fi
     staticPublishPath: ./dist
     autoDeploy: true
